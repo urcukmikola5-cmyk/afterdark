@@ -1,0 +1,15 @@
+name = "afterdark-push"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "ВСТАВЬ_ID_ИЗ_ШАГА_2"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+ALLOWED_ORIGIN = "https://ИМЯ.github.io"   # без слэша и без пути репозитория
+VAPID_SUBJECT = "mailto:твоя@почта.com"
+VAPID_PUBLIC = "ВСТАВЬ_PUBLIC_KEY_ИЗ_ШАГА_1"
