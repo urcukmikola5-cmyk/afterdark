@@ -4,12 +4,12 @@ compatibility_date = "2025-01-01"
 
 [[kv_namespaces]]
 binding = "SUBS"
-id = "ВСТАВЬ_ID_ИЗ_ШАГА_2"
+id = "0f5718b79c2940e5bd834b96e92744c2"
 
 [triggers]
 crons = ["*/5 * * * *"]
 
 [vars]
-ALLOWED_ORIGIN = "https://ИМЯ.github.io"   # без слэша и без пути репозитория
-VAPID_SUBJECT = "mailto:твоя@почта.com"
-VAPID_PUBLIC = "ВСТАВЬ_PUBLIC_KEY_ИЗ_ШАГА_1"
+ALLOWED_ORIGIN = "https://" https://urcukmikola5-cmyk.github.io/afterdark/afterdark_v1_3.html  # без слэша и без пути репозитория
+VAPID_SUBJECT = "urcukmikola5@gmail.com"
+VAPID_PUBLIC = "BBk0dFj7doPEQHSNy4-AAJOG7djZeUvCcP-ey9VXFJUyBIxlhPM1fbC90NsewShbSyRZY2rq3z_PwpEKOHrl-cs"
