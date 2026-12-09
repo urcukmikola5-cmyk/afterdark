@@ -10,6 +10,6 @@ id = "0f5718b79c2940e5bd834b96e92744c2"
 crons = ["*/5 * * * *"]
 
 [vars]
-ALLOWED_ORIGIN = "https://"https://github.com/urcukmikola5-cmyk"  # без слэша и без пути репозитория
+ALLOWED_ORIGIN = "https://"https://github.com/urcukmikola5-cmyk"
 VAPID_SUBJECT = "urcukmikola5@gmail.com"
 VAPID_PUBLIC = "BBk0dFj7doPEQHSNy4-AAJOG7djZeUvCcP-ey9VXFJUyBIxlhPM1fbC90NsewShbSyRZY2rq3z_PwpEKOHrl-cs"
