@@ -46,6 +46,16 @@ export default {
   async fetch(req, env) {
     const cors = { 'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+
+if (req.method === 'GET' && new URL(req.url).pathname === '/') {
+  return new Response(JSON.stringify({
+    status: 'online',
+    service: 'AFTERDARK Push',
+    endpoints: ['/subscribe', '/unsubscribe', '/seen']
+  }), {
+    headers: { ...cors, 'Content-Type': 'application/json' }
+  });
+}
     if (req.method !== 'POST' || req.headers.get('Origin') !== env.ALLOWED_ORIGIN) return new Response('forbidden', { status: 403, headers: cors });
     let b; try { b = await req.json(); } catch { return new Response('bad json', { status: 400, headers: cors }); }
     const ep = b && b.endpoint;
