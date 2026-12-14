@@ -263,7 +263,7 @@ const L=()=>lang==='uk'?{t:'Підтримка і канал',s:'Пиши, як�
 :{t:'Поддержка и канал',s:'Пиши, если что-то не работает или есть идея.',a:'Поддержка',b:'Поддержка 2',c:'Канал AFTERDARK'};
 
 const sec=document.createElement('section');sec.className='card remind';
-sec.innerHTML='<div id="nzAsk" class="rm-ctrl" style="flex-direction:column;align-items:flex-start;gap:8px"><p class="sub" id="nzAskT" style="margin:0"></p><div class="rm-ctrl"><button type="button" class="mini" id="nzYes"></button><button type="button" class="mini" id="nzNo"></button></div></div><div><h3 id="nzT"></h3><p class="sub" id="nzS"></p></div><div class="rm-ctrl"><button type="button" class="mini" id="nzB"></button></div><p id="nzStatus" role="status"></p>';
+sec.innerHTML='<div id="nzAsk" class="rm-ctrl" style="grid-column:1/-1;flex-direction:column;align-items:flex-start;gap:8px"><p class="sub" id="nzAskT" style="margin:0"></p><div class="rm-ctrl"><button type="button" class="mini" id="nzYes"></button><button type="button" class="mini" id="nzNo"></button></div></div><div><h3 id="nzT"></h3><p class="sub" id="nzS"></p></div><div class="rm-ctrl"><button type="button" class="mini" id="nzB"></button></div><p id="nzStatus" role="status"></p>';
 const lk=document.createElement('section');lk.className='card remind';
 lk.innerHTML='<div><h3 id="lkT"></h3><p class="sub" id="lkS"></p></div><div class="rm-ctrl"><button type="button" class="mini" id="lkA"></button><button type="button" class="mini" id="lkB"></button><button type="button" class="mini" id="lkC"></button></div>';
 const bk=document.querySelector('.backup');bk.before(sec);bk.before(lk);
