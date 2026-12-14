@@ -236,11 +236,11 @@ async function call(p,b){const r=await fetch(API+p,{method:'POST',headers:{'Cont
 function paint(){const r=R();$('rmTitle').textContent=r.title;$('rmSub').textContent=r.sub;$('rmTest').textContent=r.test;$('rmTime').value=st.time;$('rmToggle').textContent=st.on?r.disable:r.enable;$('rmStatus').textContent=msg||(st.on?r.on.replace('{t}',st.time):r.off)}
 async function sync(){if(!st.on)return;msg='';if(!ready()){msg=R().nobot;paint();return}
  const today=keyOf(new Date());
- try{await call('/subscribe',{time:st.time,tz:tz(),lang,skipToday:passedNow()||entries.some(x=>info(x).key===today)})}catch(e){msg=R().err}
+ try{await call('/subscribe',{time:st.time,tz:tz(),lang,skipToday:passedNow()||entries.some(x=>info(x).key===today)})}catch(e){msg=R().err+' ['+e.message+']'}
  paint()}
 $('rmToggle').onclick=async()=>{msg='';if(st.on){st.on=false;save();try{await call('/unsubscribe',{})}catch(e){}}else{st.on=true;save();await sync()}paint()};
 $('rmTime').onchange=async e=>{st.time=e.target.value||'21:00';save();await sync();paint()};
-$('rmTest').onclick=async()=>{msg='';if(!ready()){msg=R().nobot;paint();return}try{await call('/test',{lang});msg=R().testok}catch(e){msg=R().err}paint()};
+$('rmTest').onclick=async()=>{msg='';if(!ready()){msg=R().nobot;paint();return}try{await call('/test',{lang});msg=R().testok}catch(e){msg=R().err+' ['+e.message+']'}paint()};
 $('saveBtn').addEventListener('click',()=>{if(!st.on)return;setTimeout(()=>{if(ready()&&entries.some(x=>info(x).key===keyOf(new Date())))call('/seen',{}).catch(()=>{})},400)});
 const _a=applyLanguage;applyLanguage=function(){_a();paint()};
 sync();paint();
