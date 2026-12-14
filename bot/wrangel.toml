@@ -1,0 +1,14 @@
+name = "afterdark-bot"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "549a8682378542a48bc99daae6a31366"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+ALLOWED_ORIGIN = "https://urcukmikola5-cmyk.github.io"
+MINI_APP_URL = "https://urcukmikola5-cmyk.github.io/afterdark/miniapp/"
