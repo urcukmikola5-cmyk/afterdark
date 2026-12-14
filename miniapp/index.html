@@ -251,7 +251,7 @@ const TG=window.Telegram&&window.Telegram.WebApp;
 const API=((window.AFTERDARK_CONFIG||{}).API_URL||'').replace(/\/$/,'');
 const NK='afterdark_nudge_tg';
 let on=false,msg='';
-const NA='afterdark_nudge_asked';
+const NA='afterdark_nudge_asked_v2';
 try{on=localStorage.getItem(NK)==='1'}catch(e){}
 let asked=false;try{asked=localStorage.getItem(NA)==='1'}catch(e){}
 const tz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return'UTC'}};
@@ -263,14 +263,18 @@ const L=()=>lang==='uk'?{t:'Підтримка і канал',s:'Пиши, як�
 :{t:'Поддержка и канал',s:'Пиши, если что-то не работает или есть идея.',a:'Поддержка',b:'Поддержка 2',c:'Канал AFTERDARK'};
 
 const sec=document.createElement('section');sec.className='card remind';
-sec.innerHTML='<div id="nzAsk" class="rm-ctrl" style="grid-column:1/-1;flex-direction:column;align-items:flex-start;gap:8px"><p class="sub" id="nzAskT" style="margin:0"></p><div class="rm-ctrl"><button type="button" class="mini" id="nzYes"></button><button type="button" class="mini" id="nzNo"></button></div></div><div><h3 id="nzT"></h3><p class="sub" id="nzS"></p></div><div class="rm-ctrl"><button type="button" class="mini" id="nzB"></button></div><p id="nzStatus" role="status"></p>';
+sec.innerHTML='<div><h3 id="nzT"></h3><p class="sub" id="nzS"></p></div><div class="rm-ctrl"><button type="button" class="mini" id="nzB"></button></div><p id="nzStatus" role="status"></p>';
 const lk=document.createElement('section');lk.className='card remind';
 lk.innerHTML='<div><h3 id="lkT"></h3><p class="sub" id="lkS"></p></div><div class="rm-ctrl"><button type="button" class="mini" id="lkA"></button><button type="button" class="mini" id="lkB"></button><button type="button" class="mini" id="lkC"></button></div>';
 const bk=document.querySelector('.backup');bk.before(sec);bk.before(lk);
 
+const topBar=document.createElement('div');topBar.id='nzTop';topBar.setAttribute('role','dialog');
+topBar.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;background:#1b1d36;border:1px solid #9b7cff;border-radius:16px;padding:14px;box-shadow:0 10px 30px #0008;display:flex;flex-direction:column;gap:10px';
+topBar.innerHTML='<p id="nzAskT" style="margin:0;color:#ece9fb;font-size:15px;line-height:1.4"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="mini" id="nzNo"></button><button type="button" class="mini" id="nzYes"></button></div>';
+document.body.append(topBar);
 function paint(){
   const n=N(),l=L();
-  $('nzAsk').hidden=asked;
+  $('nzTop').hidden=asked;
   $('nzAskT').textContent=lang==='uk'?'Можна мені іноді писати в чат з ботом? Рідко, без розкладу. Відписатися можна в будь-який момент кнопкою в повідомленні.':'Можно мне иногда писать в чат с ботом? Редко, без расписания. Отписаться можно в любой момент кнопкой в сообщении.';
   $('nzYes').textContent=lang==='uk'?'Дозволити':'Разрешить';
   $('nzNo').textContent=lang==='uk'?'Не зараз':'Не сейчас';
