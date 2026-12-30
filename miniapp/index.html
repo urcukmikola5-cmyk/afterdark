@@ -336,15 +336,16 @@ function pick(list){
   lastIdx=i;return list[i];
 }
 $('moodPopX').onclick=hide;
+// Показываем окно, если на момент нажатия текст был записан (тогда запись сохранится)
 $('saveBtn').addEventListener('click',()=>{
-  const before=entries.length;
+  const hasText=$('thought').value.trim().length>0;
+  const mood=selectedMood;
+  if(!hasText)return;
   setTimeout(()=>{
-    if(entries.length<=before||!entries[0])return;
-    const mood=entries[0].mood;
     const L=lang==='uk'?'uk':'ru';
-    const text=SUP_MOODS.includes(mood)?pick(SUP[L]):pick(MOT[L]);
-    show(text);
-  },0);
-});
+    show(SUP_MOODS.includes(mood)?pick(SUP[L]):pick(MOT[L]));
+  },50);
+},true);
+window.afterdarkPopup=(text)=>show(text||'Тест окна ✨');
 })();
 </script></body></html>
