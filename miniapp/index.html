@@ -337,7 +337,8 @@ function pick(list){
 }
 $('moodPopX').onclick=hide;
 // Показываем окно, если на момент нажатия текст был записан (тогда запись сохранится)
-$('saveBtn').addEventListener('click',()=>{
+document.addEventListener('click',e=>{
+  if(!e.target||!e.target.closest||!e.target.closest('#saveBtn'))return;
   const hasText=$('thought').value.trim().length>0;
   const mood=selectedMood;
   if(!hasText)return;
